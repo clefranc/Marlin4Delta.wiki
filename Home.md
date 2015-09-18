@@ -10,18 +10,37 @@ This fork is intended (humbly) to help delta 3D printer users to achieve better 
 * Have hotends offset properly implemented after homing.
 
 #### Calibrating your delta
-I'm not going to give you in depth details in calibrating your delta. The guildelines are:
+The M665 command have been updated/upgraded using the following parameters:
+```
+M665 - Set delta configurations: A|B|C<diagonal rod tower a|b|c> D|E|F<radius tower a|b|c> G<tower a angle> H<tower b angle> S<segments per second>
+A = diagonal rod tower A
+B = diagonal rod tower B
+C = diagonal rod tower C
+D = radius tower A
+E = radius tower B
+F = radius tower C
+G = tower A angle
+H = tower B angle
+S = segments per second
+```
+The new M665 parameters can be used to calibrate your delta. Don't forget to home your printer after each modification.
 
-* Calibrate steps/mm for XYZ motor
-* Calibrate the endstops
-* ...
+I'm not going to give you in depth details in delta calibration. Your printer should be in an operational state before using these guidelines. The following should already been defined with accuracy:
+* Functional endstops 
+* Steps/mm for XYZ motors calibrated
+* `MANUAL_Z_HOME_POS`, `DELTA_DIAGONAL_ROD` and `DELTA_RADIUS` adjusted
 
+The logical steps for fine tuning dimensions of your print can then be followed as:
+* Calibrate the endstops (**VERY IMPORTANT**)
+* Level the bed manually (don't use G29 yet)
+* Print this [calibration object](http://www.thingiverse.com/thing:776346)
+* Write down the printed dimension
+* Calculate new delta parameters
+* Re-print the calibration tool and validate
 
-There is already very good web resources for that:
+There is already very good web resources for calibrating the endstops.
 
-http://minow.blogspot.ro/
-
-...more to come.
+...to be completed...
 
 #### Increase segments per second
 ##### Arduino IDE
