@@ -3,25 +3,47 @@ Still a work in progress...
 
 ### Introduction
 This fork is intended (humbly) to help delta 3D printer users to achieve better performance and quality during their prints.
-
 ### Goals
 * Give the users a way to calibrate their delta for more dimensional accuracy prints.
-* Be able to increase the DELTA_SEGMENTS_PER_SECOND to near 200 (or above). This settings is very important to print smooth curves. Every moves in a delta is converted to small segments, caused by the kinematics of the printer. The higher the number of segments in your prints, the better it's looks.
+* Be able to increase the DELTA_SEGMENTS_PER_SECOND to near 200 (or above).
 * Have hotends offset properly implemented after homing.
 
 #### Calibrating your delta
-The M665 command have been updated/upgraded using the following parameters:
+Unlike cartesian printer, delta needs careful calibration to obtain optimal accuracy.
+##### Useful commands
+Here is the set of G-code commands needed when calibrating your delta:
+* **M99**  - Disable stepper motor(s) for X seconds.
+* **M114** - Output current position to serial port.
+* **M206** - Set additional homing offset.
+* **M500** - Store parameters in EEPROM.
+* **M501** - Read parameters from EEPROM.
+* **M502** - Revert to the default "factory settings".
+* **M503** - Print the current settings (from memory not from EEPROM).
+* **M665** - Set delta configurations.
+* **M666** - Set delta endstop adjustment.
+* **G131** - Remove active extruder offset (center effector).
+* **G132** - Calibrate endstops offset.
+
+The **M99** command have been added to this fork. It's main purpose is to disable a single stepper motor for a certain number of seconds (unlike M18/M84). Its default deactivate timer start at 10 seconds. You can specify one or more axis motor at once. Alias XYZ can be used instead of regular ABC.
 ```
-M665 - Set delta configurations: A|B|C<diagonal rod tower a|b|c> D|E|F<radius tower a|b|c> G<tower a angle> H<tower b angle> S<segments per second>
-A = diagonal rod tower A
-B = diagonal rod tower B
-C = diagonal rod tower C
-D = radius tower A
-E = radius tower B
-F = radius tower C
-G = tower A angle
-H = tower B angle
-S = segments per second
+Usage: M99 A B C S#
+       A = Deactivate X motor (alias X).
+       B = Deactivate Y motor (alias Y).
+       C = Deactivate Z motor (alias Z).
+       S = Amount of second to deactivate (default 10).
+```
+The **M665** command have been updated/upgraded using new parameters. Each parameters can be used individually or in any combination. Don't forget to home your printer after each modification.
+```
+Usage: M665 A#.# B#.# C#.# D#.# E#.# F#.# G#.# H#.# S#
+       A = Diagonal rod tower A length in millimeters.
+       B = Diagonal rod tower B length in millimeters.
+       C = Diagonal rod tower C length in millimeters.
+       D = Horizontal radius of tower A in millimeters.
+       E = Horizontal radius of tower B in millimeters.
+       F = Horizontal radius of tower C in millimeters.
+       G = Tower A angle in degrees.
+       H = Tower B angle in degrees.
+       S = Segments per second.
 ```
 The new M665 parameters can be used to calibrate your delta. Don't forget to home your printer after each modification.
 
@@ -43,6 +65,7 @@ There is already very good web resources for calibrating the endstops.
 ...to be completed...
 
 #### Increase segments per second
+DELTA_SEGMENTS_PER_SECOND is a very important setting to print smooth curves. Every moves in a delta is converted to small segments, caused by the kinematics of the printer. The higher the number of segments in your prints, the better it's looks.
 ##### Arduino IDE
 Without any optimization, the compiler's goal (in our case Arduino IDE) is to reduce the cost of compilation and to make debugging produce the expected results. The default level optimization flag is set to -Os: optimized for space usage (code and data) of resulting program. Fortunately, this isn't a problem for modern controllers board, so we can boost the optimization to its maximum.
 
