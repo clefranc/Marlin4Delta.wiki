@@ -24,12 +24,12 @@ Here is the set of G-code commands needed when calibrating your delta:
 * **G131** - Remove active extruder offset (center effector).
 * **G132** - Calibrate endstops offset.
 
-The **M99** command have been added to this fork. It's main purpose is to disable a single stepper motor for a certain number of seconds (unlike M18/M84). Its default deactivate timer start at 10 seconds. You can specify one or more axis motor at once. Alias XYZ can be used instead of regular ABC.
+The **M99** command have been added to this fork. It's main purpose is to disable a single stepper motor for a certain number of seconds (unlike M18/M84). Its default deactivate timer start at 10 seconds. You can specify one or more axis motor at once. Regular XYZ can be used instead of delta tower ABC.
 ```
 Usage: M99 A B C S#
-       A = Deactivate X motor (alias X).
-       B = Deactivate Y motor (alias Y).
-       C = Deactivate Z motor (alias Z).
+       A = Deactivate A motor (alias X).
+       B = Deactivate B motor (alias Y).
+       C = Deactivate C motor (alias Z).
        S = Amount of second to deactivate (default 10).
 ```
 The **M665** command have been updated/upgraded using new parameters. Each parameters can be used individually or in any combination. Don't forget to home your printer after each modification.
@@ -65,7 +65,7 @@ There is already very good web resources for calibrating the endstops.
 ...to be completed...
 
 #### Increase segments per second
-DELTA_SEGMENTS_PER_SECOND is a very important setting to print smooth curves. Every moves in a delta is converted to small segments, caused by the kinematics of the printer. The higher the number of segments in your prints, the better it's looks.
+DELTA_SEGMENTS_PER_SECOND is a very important setting to print smooth curves. Every moves in a delta is converted to small segments, caused by the kinematics of the printer. The higher the number of segments in your prints, the better it's looks. Alas, there is a price for beauty (and speed), the board can't process all these information without stuttering. A workaround is to tweak the IDE compilation for optimization (bigger file) and remove non-essential firmware task, like refreshing the LCD and checking the endstops while printing. I even get up to rewrite some part of the code for more direct execution (thanks for this [tip](https://github.com/MarlinFirmware/Marlin/pull/2205)).
 ##### Arduino IDE
 Without any optimization, the compiler's goal (in our case Arduino IDE) is to reduce the cost of compilation and to make debugging produce the expected results. The default level optimization flag is set to -Os: optimized for space usage (code and data) of resulting program. Fortunately, this isn't a problem for modern controllers board, so we can boost the optimization to its maximum.
 
