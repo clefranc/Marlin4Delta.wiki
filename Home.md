@@ -24,12 +24,12 @@ Here is the set of G-code commands needed when calibrating your delta:
 * **G131** - Remove active extruder offset (center effector).
 * **G132** - Calibrate endstops offset.
 
-The **M99** command have been added to this fork. It's main purpose is to disable a single stepper motor for a certain number of seconds (unlike M18/M84). Its default deactivate timer start at 10 seconds. You can specify one or more axis motor at once. Regular XYZ can be used instead of delta tower ABC.
+The **M99** command have been added to this fork. It's main purpose is to disable a single stepper motor for a certain number of seconds (unlike M18/M84). Its default deactivate timer start at 10 seconds. You can specify one or more axis motor at once. Regular XYZ have been replaced by tower ABC when using delta.
 ```
 Usage: M99 A B C S#
-       A = Deactivate A motor (alias X).
-       B = Deactivate B motor (alias Y).
-       C = Deactivate C motor (alias Z).
+       A = Deactivate A motor.
+       B = Deactivate B motor.
+       C = Deactivate C motor.
        S = Amount of second to deactivate (default 10).
 ```
 The **M665** command have been updated/upgraded using new parameters. Each parameters can be used individually or in any combination. Don't forget to home your printer after each modification.
